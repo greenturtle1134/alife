@@ -311,25 +311,22 @@ public class Cell extends BallEntity {
 		g.setColor(Color.BLACK);
 		g.drawOval(x - r, y - r, 2 * r, 2 * r);
 		
-		if (r <= c.simplifyLimit) {
-			// Cell is visually too small, skip all the additional elements
-			return;
-		}
-		
-		int x1 = c.toZoom(Math.cos(facing) * this.radius());
-		int y1 = c.toZoom(Math.sin(facing) * this.radius());
-		g.drawLine(x, y, x + x1, y + y1);
-		
-		drawArc(c, x, y, this.nrg() / this.getCapacity(Substance.NRG.id), 0.5);
-		
-		g.setColor(Color.GREEN);
-		drawArc(c, x, y, this.getSubstance(Substance.CHLOROPHYLL.id) / this.getCapacity(Substance.CHLOROPHYLL.id), 0.8);
-		
-		g.setColor(Color.BLACK);
-		drawArc(c, x, y, this.getSubstance(Substance.NUCLEIC.id) / this.getDna().length(), 0.15);
-		
-		if (this.getSubstance(Substance.NUCLEIC.id) > this.getDna().length()) {
-			drawArc(c, x, y, this.getSubstance(Substance.NUCLEIC.id) / this.getDna().length() - 1, 0.10);
+		if (c.showGauges) {
+			int x1 = c.toZoom(Math.cos(facing) * this.radius());
+			int y1 = c.toZoom(Math.sin(facing) * this.radius());
+			g.drawLine(x, y, x + x1, y + y1);
+			
+			drawArc(c, x, y, this.nrg() / this.getCapacity(Substance.NRG.id), 0.5);
+			
+			g.setColor(Color.GREEN);
+			drawArc(c, x, y, this.getSubstance(Substance.CHLOROPHYLL.id) / this.getCapacity(Substance.CHLOROPHYLL.id), 0.8);
+			
+			g.setColor(Color.BLACK);
+			drawArc(c, x, y, this.getSubstance(Substance.NUCLEIC.id) / this.getDna().length(), 0.15);
+			
+			if (this.getSubstance(Substance.NUCLEIC.id) > this.getDna().length()) {
+				drawArc(c, x, y, this.getSubstance(Substance.NUCLEIC.id) / this.getDna().length() - 1, 0.10);
+			}
 		}
 	}
 	

@@ -29,13 +29,21 @@ public class DisplayPanel extends JPanel {
 	public World getWorld() {
 		return world;
 	}
+	
+	/**
+	 * Returns the DrawContext for the panel's current state
+	 * @param g - Graphics object to wrap
+	 * @return DrawContext object wrapping it
+	 */
+	public DrawContext drawContext(Graphics g) {
+		return new DrawContext(g, this.zoom, this.zoom > 1);
+	}
 
 	public void paintComponent(Graphics g) {
 			super.paintComponent(g);
 	
 			g.translate((int) this.x, (int) this.y);
-			DrawContext c = new DrawContext(g, this.zoom, 3);
-			world.draw(c);
+			world.draw(this.drawContext(g));
 	}
 
 }

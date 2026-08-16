@@ -7,12 +7,12 @@ import java.awt.Graphics;
 public class DrawContext {
 	public final Graphics g;
 	public final double zoom;
-	public final int simplifyLimit;
+	public final boolean showGauges;
 	
-	public DrawContext(Graphics g, double zoom, int simplifyLimit) {
+	public DrawContext(Graphics g, double zoom, boolean showGauges) {
 		this.g = g;
 		this.zoom = zoom;
-		this.simplifyLimit = simplifyLimit;
+		this.showGauges = showGauges;
 	}
 
 	/**
