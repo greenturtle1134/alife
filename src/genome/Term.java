@@ -152,23 +152,23 @@ public abstract class Term {
 		}
 	}
 	
-	public static class Backskip extends Statement {
-		private Operator cond;
-		
-		public Backskip(Operator cond) {
-			this.cond = cond;
-		}
-		
-		public void exec(Cell c) {
-			if (cond.eval(c) != 0) {
-				c.skip(true);
-			}
-		}
-		
-		public String toString() {
-			return "Backskip(" + cond + ")";
-		}
-	}
+//	public static class Backskip extends Statement {
+//		private Operator cond;
+//		
+//		public Backskip(Operator cond) {
+//			this.cond = cond;
+//		}
+//		
+//		public void exec(Cell c) {
+//			if (cond.eval(c) != 0) {
+//				c.skip(true);
+//			}
+//		}
+//		
+//		public String toString() {
+//			return "Backskip(" + cond + ")";
+//		}
+//	}
 	
 	public static class Wait extends Statement {
 		private Operator a;

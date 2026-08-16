@@ -238,8 +238,8 @@ public class Parser {
 			// if jump variants exist, they might go here
 			case 12:
 				return new Term.Skip(nextOperator(1));
-			case 13:
-				return new Term.Backskip(nextOperator(1));
+//			case 13:
+//				return new Term.Backskip(nextOperator(1));
 			case 14:
 				return new Term.Wait(nextOperator(1));
 			case 15:

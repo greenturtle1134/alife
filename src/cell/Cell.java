@@ -196,24 +196,45 @@ public class Cell extends BallEntity {
 		return x;
 	}
 
+//	/**
+//	 * Runs the cell's program for a number of steps.
+//	 * This method should only perform computation, no updates to physical variables.
+//	 * @param steps = Number of steps to run for
+//	 */
+//	public void run(int steps) {
+//		if (this.getProgram().getStatements().length == 0) {
+//			return; // Empty program; do nothing
+//		}
+//		for (int j = 0; j < steps; j++) {
+//			if (this.wait > 0) { // Either because this cycle set it, or it's left over from another cycle
+//				break;
+//			}
+//			this.getProgram().getStatements()[this.i].exec(this);
+//			this.i++;
+//			if (this.i >= this.getProgram().getStatements().length) {
+//				this.i = 0;
+//			}
+//		}
+//		if (this.wait > 0) {
+//			this.wait--; // Wait of 1 only stops the current execution
+//		}
+//	}
+
 	/**
-	 * Runs the cell's program for a number of steps.
+	 * Runs the cell's program in entirety
 	 * This method should only perform computation, no updates to physical variables.
-	 * @param steps = Number of steps to run for
 	 */
-	public void run(int steps) {
+	public void run() {
 		if (this.getProgram().getStatements().length == 0) {
 			return; // Empty program; do nothing
 		}
-		for (int j = 0; j < steps; j++) {
+		this.i = 0;
+		while (this.i < this.getProgram().getStatements().length) {
 			if (this.wait > 0) { // Either because this cycle set it, or it's left over from another cycle
 				break;
 			}
 			this.getProgram().getStatements()[this.i].exec(this);
 			this.i++;
-			if (this.i >= this.getProgram().getStatements().length) {
-				this.i = 0;
-			}
 		}
 		if (this.wait > 0) {
 			this.wait--; // Wait of 1 only stops the current execution
@@ -258,11 +279,15 @@ public class Cell extends BallEntity {
 	/**
 	 * Jumps to a particular label.
 	 * Specifically, sets the pointer to that label; the default +1 advancement then moves it to the command after that label.
+	 * Only does this if it jumps forwards!
 	 * @param label - label to jump to
 	 */
 	public void labelJump(int label) {
 		if (this.getProgram().getLabels().containsKey(label)) {
-			this.i = this.getProgram().getLabels().get(label);
+			int l = this.getProgram().getLabels().get(label);
+			if (this.i < l) {
+				this.i = l;
+			}
 		}
 	}
 	
@@ -334,7 +359,7 @@ public class Cell extends BallEntity {
 	}
 
 	public void tick() {
-		this.run(1);
+		this.run();
 	}
 	
 	/**
