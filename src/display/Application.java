@@ -13,11 +13,18 @@ import cell.Cell;
 import cell.Substance;
 import physics.World;
 
+/**
+ * Represents the application. This class represents the entire simulator application.
+ */
 public class Application implements PanelListener {
 	private static final double AVERAGE_DECAY_FACTOR = 0.1;
 	
+	/**
+	 * The World being simulated
+	 */
 	private World world;
 
+	// Swing components
 	private JFrame frame;
 	private MainDisplayPanel panel;
 	private JLabel statusLabel;
@@ -31,6 +38,8 @@ public class Application implements PanelListener {
 	
 	private long lastFrame;
 	private double averageFrameTime;
+	
+	private JLabel countLabel;
 	
 	public int getTargetFrameMillis() {
 		return targetFrameMillis;
@@ -52,7 +61,6 @@ public class Application implements PanelListener {
 		this.world = world;
 		this.targetFrameMillis = targetFrameMillis;
 		this.targetFrameTicks = targetFrameTicks;
-		this.autoFrameTicks = autoFrameTicks;
 		this.t = 0;
 		
 		this.frame = new JFrame(title);
@@ -61,7 +69,9 @@ public class Application implements PanelListener {
         frame.add(panel, BorderLayout.CENTER); //adds DisplayGraphics to the frame for viewing
         panel.setPreferredSize(new Dimension(400, 400));
         
+        // Top row buttons
 		JPanel settingsPanel = new JPanel();
+		
 		JButton startButton = new JButton("Start / Stop");
 		startButton.addActionListener(e -> {
 			if (this.loop.isRunning()) {
@@ -74,19 +84,32 @@ public class Application implements PanelListener {
 			}
 		});
 		settingsPanel.add(startButton);
+		
+		JButton stepButton = new JButton("Step");
+		stepButton.addActionListener(e -> {
+			if (!this.loop.isRunning()) {
+				panel.step(1);
+				this.refresh();
+				setStatus("Took a step.");
+			}
+		});
+		settingsPanel.add(stepButton);
+		
 		JButton centerButton = new JButton("Recenter");
 		centerButton.addActionListener(e -> {
 			panel.zoomFit();
 		});
 		settingsPanel.add(centerButton);
+		
 		frame.add(settingsPanel, BorderLayout.PAGE_START);
 		
+		// Bottom row status indicators
 		JPanel statusPanel = new JPanel();
 		statusLabel = new JLabel("Starting...");
 		statusPanel.add(statusLabel);
 		JLabel fpsLabel = new JLabel("ms/frame: ");
 		statusPanel.add(fpsLabel);
-		JLabel countLabel = new JLabel("cells: ");
+		countLabel = new JLabel("cells: ");
 		statusPanel.add(countLabel);
 		frame.add(statusPanel, BorderLayout.PAGE_END);
 		
@@ -108,21 +131,11 @@ public class Application implements PanelListener {
         	long startTime = System.currentTimeMillis();
         	
         	// Run the simulation
-		    for (int i = 0; i<this.targetFrameTicks; i++) {
-		    	world.tick();
-		    }
+        	panel.step(this.targetFrameTicks);
 		    
-		    // Show selected cell, clear it if dead
-		    if (panel.selectedCell != null && panel.selectedCell.isDead()) {
-		    	panel.selectedCell = null; // TODO should this be handled here? Kind of weird that it has to be in such a weird place.
-		    }
-		    if (panel.selectedCell != null) {
-			    cellInfoPanel.update(panel.selectedCell);
-		    }
-		    
-		    // Paint frame
-		    frame.repaint();
-		    
+		    // Update the display
+        	this.refresh();
+        	
 		    // Measure frame time and update labels
 		    long endTime = System.currentTimeMillis();
 		    long frameTime = endTime - lastFrame;
@@ -131,16 +144,27 @@ public class Application implements PanelListener {
 //		    System.out.println(frameTime + " " + tickTime);
 		    averageFrameTime = averageFrameTime * (1-AVERAGE_DECAY_FACTOR) + frameTime * AVERAGE_DECAY_FACTOR;
 		    fpsLabel.setText("fps: " + String.format("%.1f", 1000/averageFrameTime) + ", ");
-		    countLabel.setText("cells: " + world.getCells().size());
-		    
-		    // If autoset is on, determine new target tick speed
-		    
-		    
 		});
 
 		panel.setListener(this);
         
         setStatus("Ready to start.");
+	}
+	
+	/**
+	 * Updates displays after steps have been taken
+	 */
+	public void refresh() {
+		// Show details of selected cell
+	    if (panel.selectedCell != null) {
+		    cellInfoPanel.update(panel.selectedCell);
+	    }
+	    
+	    // Show cell count
+	    countLabel.setText("cells: " + world.getCells().size());
+	    
+	    // Not actually sure if this is necessary at this point
+	    frame.repaint();
 	}
 	
 	@Override

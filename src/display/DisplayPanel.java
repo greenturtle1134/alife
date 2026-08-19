@@ -38,12 +38,30 @@ public class DisplayPanel extends JPanel {
 	public DrawContext drawContext(Graphics g) {
 		return new DrawContext(g, this.zoom, this.zoom > 1);
 	}
-
+	
+	/**
+	 * Runs the world for a number of steps, then refreshes the panel.
+	 * @param n - number of steps to take
+	 */
+	public void step(int n) {
+		for (int i = 0; i<n; i++) {
+			this.world.tick();
+		}
+		this.refresh();
+	}
+	
+	/**
+	 * Updates the panel after steps are taken.
+	 * In the base class just calls repaint();
+	 */
+	public void refresh() {
+		this.repaint();
+	}
+	
 	public void paintComponent(Graphics g) {
 			super.paintComponent(g);
 	
 			g.translate((int) this.x, (int) this.y);
 			world.draw(this.drawContext(g));
 	}
-
 }

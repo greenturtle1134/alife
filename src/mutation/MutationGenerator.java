@@ -9,6 +9,7 @@ public class MutationGenerator {
 	private RandomGenerator rng;
 	
 	public MutationGenerator() {
+		// TODO actually take values for these!
 		this.pBlock = 0.01;
 		this.pAdd = 0.01;
 		this.pDel = 0.01;

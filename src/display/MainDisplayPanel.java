@@ -104,6 +104,14 @@ public class MainDisplayPanel extends DisplayPanel {
 	}
 	
 	@Override
+	public void refresh() {
+		super.refresh();
+	    if (this.selectedCell != null && this.selectedCell.isDead()) {
+	    	this.selectedCell = null;
+	    }
+	}
+	
+	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		
